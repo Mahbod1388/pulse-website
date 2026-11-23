@@ -14,7 +14,7 @@
   Cross-Origin-Resource-Policy: cross-origin
 
 # content-hashed files never change
-/assets/img/*
+/experience-shot-*
   Cache-Control: public, max-age=31536000, immutable
-/assets/noise.png
+/site-noise.png
   Cache-Control: public, max-age=31536000, immutable

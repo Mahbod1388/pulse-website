@@ -6,20 +6,20 @@
   <meta name="theme-color" content="#080908">
   <meta name="color-scheme" content="dark">
   <title>PULSE® — Feel every frequency</title>
-  <meta name="description" content="PULSE — a new desktop music experience for Windows. Vibe colors, synced lyrics, Cinema mode and a parametric equalizer. Launching November 22, 2026.">
+  <meta name="description" content="PULSE — a new desktop music experience for Windows. Vibe colors, synced lyrics, Cinema mode and a parametric equalizer. Download it free from GitHub. Mobile version coming soon.">
   <link rel="canonical" href="https://pulse-website-d0n.pages.dev/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PULSE">
   <meta property="og:url" content="https://pulse-website-d0n.pages.dev/">
   <meta property="og:title" content="PULSE — Feel every frequency">
-  <meta property="og:description" content="A new rhythm is coming. Discover PULSE on November 22, 2026.">
+  <meta property="og:description" content="PULSE for Windows is out now on GitHub. Mobile version coming soon.">
   <meta property="og:image" content="https://pulse-website-d0n.pages.dev/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="PULSE music player showing the Now Playing screen with synced lyrics, next to the words Feel every pulse.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PULSE — Feel every frequency">
-  <meta name="twitter:description" content="A new rhythm is coming. Discover PULSE on November 22, 2026.">
+  <meta name="twitter:description" content="PULSE for Windows is out now on GitHub. Mobile version coming soon.">
   <meta name="twitter:image" content="https://pulse-website-d0n.pages.dev/og-image.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -28,26 +28,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <script src="boot.js"></script>
-  <link rel="stylesheet" href="styles.css?v=4.1.0">
-  <link rel="stylesheet" href="stores-styles.css?v=4.1.0">
-  <script defer src="script.js?v=4.1.0"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"PULSE","url":"https://pulse-website-d0n.pages.dev/"},{"@type":"SoftwareApplication","name":"PULSE","applicationCategory":"MultimediaApplication","operatingSystem":"Windows","description":"A desktop music player with vibe colors, synced lyrics, Cinema mode, playlists and a parametric equalizer.","image":"https://pulse-website-d0n.pages.dev/og-image.png"}]}</script>
+  <link rel="stylesheet" href="styles.css?v=4.2.0">
+  <link rel="stylesheet" href="get-styles.css?v=4.2.0">
+  <link rel="stylesheet" href="mobile-styles.css?v=4.2.0">
+  <script defer src="script.js?v=4.2.0"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"PULSE","url":"https://pulse-website-d0n.pages.dev/"},{"@type":"SoftwareApplication","name":"PULSE","applicationCategory":"MultimediaApplication","operatingSystem":"Windows","softwareVersion":"2.44.15","downloadUrl":"https://github.com/Mahbod1388/PULSE_Installer/releases/tag/v2.44.15","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A desktop music player with vibe colors, synced lyrics, Cinema mode, playlists and a parametric equalizer.","image":"https://pulse-website-d0n.pages.dev/og-image.png"}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
   <div class="noise" aria-hidden="true"></div>
   <div class="cursor-glow" aria-hidden="true"></div>
-  <header class="site-header">
+  <!-- [SECTION: header] -->
+  <header class="site-header" data-section="header">
     <a class="brand" href="#top" aria-label="PULSE home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>PULSE<span class="brand-reg">®</span></span></a>
     <nav class="desktop-nav" id="site-nav" aria-label="Main navigation">
-      <a href="#manifesto">Manifesto</a><a href="#experience">Experience</a><a href="#release">Release</a><a href="#get">Get it</a>
+      <a href="#manifesto">Manifesto</a><a href="#experience">Experience</a><a href="#mobile">Mobile</a><a href="#get">Get it</a>
     </nav>
     <a class="header-cta" href="https://www.instagram.com/pulse_officialy/" target="_blank" rel="noopener noreferrer">FOLLOW THE SIGNAL <span aria-hidden="true">↗</span></a>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
   </header>
 
   <main id="top">
-    <section class="hero">
+    <!-- [SECTION: hero] -->
+    <section class="hero" data-section="hero">
       <div class="hero-topline"><span><b class="live-dot" aria-hidden="true"></b> THE NEXT FREQUENCY</span><span>INDEPENDENT MUSIC EXPERIENCE&nbsp; / &nbsp;001</span></div>
       <div class="hero-main">
         <div class="hero-copy">
@@ -73,12 +76,14 @@
       <div class="hero-footer"><span>DESIGNED FOR YOUR DESKTOP</span><span class="scroll-cue"><i></i> SCROLL TO FEEL</span><span>YOUR SOUND. YOUR SPACE.</span></div>
     </section>
 
-    <div class="ticker" role="img" aria-label="Your sound. No distractions. Your space. Feel the frequency."><div class="ticker-track" aria-hidden="true">
+    <!-- [SECTION: ticker] -->
+    <div class="ticker" data-section="ticker" role="img" aria-label="Your sound. No distractions. Your space. Feel the frequency."><div class="ticker-track" aria-hidden="true">
       <span>YOUR SOUND</span><b>✳</b><span>NO DISTRACTIONS</span><b>✳</b><span>YOUR SPACE</span><b>✳</b><span>FEEL THE FREQUENCY</span><b>✳</b>
       <span>YOUR SOUND</span><b>✳</b><span>NO DISTRACTIONS</span><b>✳</b><span>YOUR SPACE</span><b>✳</b><span>FEEL THE FREQUENCY</span><b>✳</b>
     </div></div>
 
-    <section class="manifesto section-pad" id="manifesto">
+    <!-- [SECTION: manifesto] -->
+    <section class="manifesto section-pad" id="manifesto" data-section="manifesto">
       <div class="section-kicker reveal"><span>01 / THE IDEA</span><span>LESS NOISE. MORE FEELING.</span></div>
       <div class="manifesto-layout">
         <h2 class="manifesto-heading reveal">GIVE YOUR<br>MUSIC <em>ROOM.</em></h2>
@@ -92,7 +97,8 @@
       <div class="manifesto-bottom"><span>THE PULSE POINT OF VIEW</span><span>01 — 03</span></div>
     </section>
 
-    <section class="experience section-pad" id="experience">
+    <!-- [SECTION: experience] -->
+    <section class="experience section-pad" id="experience" data-section="experience">
       <div class="section-kicker reveal"><span>02 / THE EXPERIENCE</span><span>AN INTERFACE WITH AN ATTITUDE</span></div>
       <div class="experience-heading">
         <h2 class="reveal">MADE FOR<br><span>THE MOMENT.</span></h2>
@@ -100,7 +106,7 @@
       </div>
       <div class="product-stage reveal">
         <div class="stage-top"><span><i class="live-dot" aria-hidden="true"></i> PULSE / NOW PLAYING</span><span>REAL SCREENSHOT&nbsp; — &nbsp;PULSE 2.44.9</span></div>
-        <figure class="stage-shot"><img src="assets/img/now-midnight-1600.c870e1c6.webp" srcset="assets/img/now-midnight-800.143e7c4b.webp 800w, assets/img/now-midnight-1600.c870e1c6.webp 1600w" sizes="(max-width: 1200px) 100vw, 1200px" width="1600" height="1000" alt="The PULSE Now Playing screen: the album cover, synced lyrics with the current line highlighted, playback controls and a live spectrum bar, all tinted in warm coral taken from the cover." loading="lazy" decoding="async"></figure>
+        <figure class="stage-shot"><img src="experience-shot-1600.27e88022.webp" srcset="experience-shot-800.0b3e477d.webp 800w, experience-shot-1600.27e88022.webp 1600w" sizes="(max-width: 1200px) 100vw, 1200px" width="1600" height="1000" alt="The PULSE Now Playing screen: the album cover, synced lyrics with the current line highlighted, playback controls and a live spectrum bar, all tinted in warm coral taken from the cover." loading="lazy" decoding="async"></figure>
         <div class="stage-caption"><span>DEMO LIBRARY / ORIGINAL ARTWORK</span><span>DESIGNED TO KEEP THE FOCUS ON THE MUSIC.</span></div>
       </div>
       <div class="principles">
@@ -110,60 +116,53 @@
       </div>
     </section>
 
-    <section class="release" id="release">
+    <!-- [SECTION: mobile] -->
+    <section class="release mobile" id="mobile" data-section="mobile">
       <div class="release-grid" aria-hidden="true"></div><div class="release-glow" aria-hidden="true"></div>
       <div class="release-content">
-        <div class="section-kicker reveal"><span>03 / THE RELEASE</span><span>THE FIRST CHAPTER</span></div>
-        <div class="release-label reveal"><i class="live-dot" aria-hidden="true"></i> <span id="release-label-text">OFFICIAL LAUNCH — NOVEMBER 22, 2026</span></div>
-        <h2 class="release-title reveal">THE WAIT<br>IS <em>ALMOST</em><br>OVER<span>.</span></h2>
-        <p class="release-copy reveal">The first release of PULSE is getting closer. Follow the official page for previews, launch news and where to get it.</p>
-        <div class="countdown reveal" id="countdown" role="timer" aria-label="Countdown to PULSE launch" data-launch="2026-11-22T00:00:00">
-          <div class="count-unit"><strong id="days">--</strong><span>DAYS</span></div><i aria-hidden="true">:</i><div class="count-unit"><strong id="hours">--</strong><span>HOURS</span></div><i aria-hidden="true">:</i><div class="count-unit"><strong id="minutes">--</strong><span>MINUTES</span></div><i aria-hidden="true">:</i><div class="count-unit"><strong id="seconds">--</strong><span>SECONDS</span></div>
-        </div>
+        <div class="section-kicker reveal"><span>03 / MOBILE</span><span>THE NEXT CHAPTER</span></div>
+        <div class="release-label reveal"><i class="live-dot" aria-hidden="true"></i> <span>MOBILE VERSION — COMING SOON</span></div>
+        <h2 class="release-title reveal">KEEP AN<br><em>EYE</em><br>OUT<span>.</span></h2>
+        <p class="release-copy reveal">PULSE is on its way to your phone, starting with Android: the same vibe colors and synced lyrics, playing the music you already have. Follow the official page to be the first to know.</p>
+        <ul class="mobile-points reveal" aria-label="What to expect from PULSE mobile"><li>VIBE COLORS</li><li>SYNCED LYRICS</li><li>YOUR OWN MUSIC</li><li>ANDROID FIRST</li></ul>
         <div class="release-actions">
           <a class="release-button" href="https://www.instagram.com/pulse_officialy/" target="_blank" rel="noopener noreferrer"><span>FOLLOW @PULSE_OFFICIALY</span><b aria-hidden="true">↗</b></a>
-          <button class="release-button release-ghost" type="button" id="add-calendar"><span>ADD LAUNCH DAY TO CALENDAR</span><b aria-hidden="true">＋</b></button>
+          <a class="release-button release-ghost" href="#get"><span>GET PULSE FOR WINDOWS</span><b aria-hidden="true">↓</b></a>
         </div>
       </div>
-      <div class="release-side">22 / 11 / 2026<br><span>MARK THE MOMENT</span></div>
+      <div class="release-side">MOBILE<br><span>COMING SOON</span></div>
     </section>
 
-    <section class="get section-pad" id="get">
-      <div class="section-kicker reveal"><span>04 / GET PULSE</span><span>TWO WAYS IN</span></div>
+    <!-- [SECTION: get] -->
+    <section class="get section-pad" id="get" data-section="get">
+      <div class="section-kicker reveal"><span>04 / GET PULSE</span><span>FREE DOWNLOAD</span></div>
       <div class="get-head">
-        <h2 class="get-title reveal">TWO WAYS<br>TO <span>GET IT.</span></h2>
-        <p class="get-copy reveal">PULSE is coming to Steam and the Microsoft Store. Each button turns into a link the moment its store page goes live.</p>
+        <h2 class="get-title reveal">DOWNLOAD<br>ON <span>GITHUB.</span></h2>
+        <p class="get-copy reveal">PULSE for Windows is available now. Grab the installer from the official GitHub release page.</p>
       </div>
-      <!-- TO TURN A STORE ON: give its <a> three attributes: href (the store page address), target="_blank" and rel="noopener noreferrer"
-           Easiest and safest:  node tools/stores-link.mjs steam <address>   or   node tools/stores-link.mjs microsoft <address>
-           Without an href the card shows "COMING SOON" and is not clickable. -->
-      <div class="stores">
-        <a class="store reveal" data-store="steam">
-          <span class="store-k">01 — STEAM</span>
-          <strong class="store-name">Steam</strong>
-          <span class="store-note">Install and update through Steam.</span>
-          <span class="store-state"><span class="store-soon"><i class="live-dot" aria-hidden="true"></i>COMING SOON</span><span class="store-live">GET IT ON STEAM <b aria-hidden="true">↗</b></span></span>
-        </a>
-        <a class="store reveal" data-store="microsoft">
-          <span class="store-k">02 — MICROSOFT STORE</span>
-          <strong class="store-name">Microsoft<br>Store</strong>
-          <span class="store-note">Install and update through the Microsoft Store.</span>
-          <span class="store-state"><span class="store-soon"><i class="live-dot" aria-hidden="true"></i>COMING SOON</span><span class="store-live">GET IT FROM MICROSOFT STORE <b aria-hidden="true">↗</b></span></span>
+      <div class="get-cards">
+        <a class="get-card reveal" data-get="github" href="https://github.com/Mahbod1388/PULSE_Installer/releases/tag/v2.44.15" target="_blank" rel="noopener noreferrer">
+          <span class="get-k">01 — GITHUB</span>
+          <strong class="get-name">GitHub</strong>
+          <span class="get-note">PULSE v2.44.15 installer for Windows. Open the release page and download the installer from the Assets list.</span>
+          <span class="get-state"><span class="get-ver">VERSION 2.44.15</span><span class="get-go">GET IT ON GITHUB <b aria-hidden="true">↗</b></span></span>
         </a>
       </div>
     </section>
 
-    <section class="social-strip">
+    <!-- [SECTION: social] -->
+    <section class="social-strip" id="social" data-section="social">
       <div class="social-symbol" aria-hidden="true">◎</div><div class="social-copy"><span>STAY IN THE LOOP</span><h2>THE SIGNAL<br>IS ON.</h2></div>
-      <p>Previews, release updates<br>and everything PULSE.</p>
+      <p>Previews, updates<br>and everything PULSE.</p>
       <a href="https://www.instagram.com/pulse_officialy/" target="_blank" rel="noopener noreferrer">@PULSE_OFFICIALY <b aria-hidden="true">↗</b></a>
     </section>
   </main>
 
-  <footer class="footer">
+  <!-- [SECTION: footer] -->
+  <footer class="footer" data-section="footer">
     <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>PULSE<span class="brand-reg">®</span></span></a>
     <span class="footer-tagline">YOUR SOUND. YOUR SPACE. YOUR PULSE.</span>
-    <div class="footer-links"><a href="#get">GET IT</a><a href="https://www.instagram.com/pulse_officialy/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a><a href="mailto:pulse.supportt@gmail.com">SUPPORT ↗</a></div>
+    <div class="footer-links"><a href="#get">GET IT</a><a href="#mobile">MOBILE</a><a href="https://www.instagram.com/pulse_officialy/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a><a href="mailto:pulse.supportt@gmail.com">SUPPORT ↗</a></div>
     <small>© <span id="year">2026</span> PULSE. ALL RIGHTS RESERVED.</small>
     <p class="footer-note">No cookies and no analytics. Screenshots show PULSE 2.44.9 with a demo library of original artwork.</p>
   </footer>
