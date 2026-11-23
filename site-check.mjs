@@ -16,18 +16,20 @@ for (const page of ['index.html', '404.html']) {
   const bad = [...new Set([...h.matchAll(/https?:\/\/([^/"'\s)]+)/g)].map(m => m[1]))].filter(x => !allowed.includes(x));
   ok(!bad.length, 'only allow-listed external hosts' + (bad.length ? ': ' + bad.join(', ') : ''));
   ok(!/<a [^>]*target="_blank"(?![^>]*rel="[^"]*noopener)/.test(h), 'every target=_blank has rel=noopener');
-  ok(!/steam|microsoft store|countdown|november 22|22 nov|launching|launch day|release day/i.test(h), 'no store / countdown / launch-day wording');
+  ok(!/steam|microsoft store|countdown|november 22|22 nov|launching|free download|launch day|release day/i.test(h), 'no store / countdown / launch-day wording');
 }
 const ids = new Set([...idx.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
 ok([...idx.matchAll(/href="#([^"]+)"/g)].every(m => ids.has(m[1])), 'all #anchors resolve');
 ok((idx.match(/<h1\b/g) || []).length === 1, 'exactly one <h1>');
 try { JSON.parse(idx.match(/application\/ld\+json">([\s\S]*?)<\/script>/)[1]); ok(true, 'JSON-LD valid'); } catch { ok(false, 'JSON-LD valid'); }
 console.log('\nsections: each has a tag (data-section + comment), and own files carry the section name');
-for (const s of ['header', 'hero', 'ticker', 'manifesto', 'experience', 'mobile', 'get', 'social', 'footer']) ok(idx.includes(`data-section="${s}"`) && idx.includes(`[SECTION: ${s}]`), `section "${s}" is tagged`);
+for (const s of ['header', 'hero', 'ticker', 'manifesto', 'features', 'experience', 'mobile', 'get', 'faq', 'social', 'footer']) ok(idx.includes(`data-section="${s}"`) && idx.includes(`[SECTION: ${s}]`), `section "${s}" is tagged`);
 ok(/href="get-styles\.css/.test(idx) && exists('get-styles.css'), 'get-styles.css (Get it)');
+ok(/href="features-styles\.css/.test(idx) && exists('features-styles.css'), 'features-styles.css (Features)');
+ok(/href="faq-styles\.css/.test(idx) && exists('faq-styles.css'), 'faq-styles.css (FAQ)');
 ok(/href="mobile-styles\.css/.test(idx) && exists('mobile-styles.css'), 'mobile-styles.css (Mobile)');
 const css = read('styles.css'), js = read('script.js');
-ok(!/\.get-|\.mobile-/.test(css) && !/countdown/.test(css + js), 'shared styles.css / script.js hold no section code and no countdown');
+ok(!/\.get-|\.mobile-|\.feature|\.faq-/.test(css) && !/countdown/.test(css + js), 'shared styles.css / script.js hold no section code and no countdown');
 console.log('\nGitHub card');
 const card = (idx.match(/<a\b[^>]*data-get="github"[^>]*>/) || [])[0] || '';
 ok(card.includes(`href="${GH}"`), 'GitHub card links to ' + GH);
@@ -40,6 +42,6 @@ ok(!/unsafe-inline|unsafe-eval/.test(hdr), 'CSP has no unsafe-*');
 for (const f of ['robots.txt', 'sitemap.xml', 'security.txt', 'site.webmanifest', 'favicon.svg', 'og-image.png', 'icon-192.png', 'icon-512.png', 'boot.js', 'script.js', 'site-noise.png']) ok(exists(f), f + ' exists');
 const imgs = fs.readdirSync(root).filter(f => /\.webp$/.test(f));
 ok(imgs.length === 2 && imgs.every(f => { const m = f.match(/\.([0-9a-f]{8})\.webp$/); return m && crypto.createHash('sha256').update(fs.readFileSync(path.join(root, f))).digest('hex').slice(0, 8) === m[1]; }), 'screenshot names match their content hash');
-const small = [...(css + read('get-styles.css') + read('mobile-styles.css')).matchAll(/font(?:-size)?:\s*(?:\d{3}\s+)?(\d+(?:\.\d+)?)px/g)].filter(m => Number(m[1]) < 11);
+const small = [...(css + read('get-styles.css') + read('mobile-styles.css') + read('features-styles.css') + read('faq-styles.css')).matchAll(/font(?:-size)?:\s*(?:\d{3}\s+)?(\d+(?:\.\d+)?)px/g)].filter(m => Number(m[1]) < 11);
 ok(!small.length, 'no text smaller than 11px');
 console.log(fails ? `\n${fails} check(s) FAILED` : '\nOK — all checks passed'); process.exit(fails ? 1 : 0);

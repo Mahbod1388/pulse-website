@@ -23,3 +23,7 @@
   .get-card{min-height:260px;padding:22px}
   .get-state{flex-direction:column;align-items:flex-start;gap:8px}
 }
+.get-steps{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.get-steps li{display:flex;gap:14px;align-items:flex-start;padding:18px;border:1px solid var(--line);font-size:14px;line-height:1.55;color:#b3b7aa}
+.get-steps b{font:500 12px var(--mono);letter-spacing:1px;color:var(--acid);padding-top:2px}.get-steps em{font-style:normal;color:var(--paper)}
+@media(max-width:900px){.get-steps{grid-template-columns:1fr}}

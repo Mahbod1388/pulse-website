@@ -1,6 +1,10 @@
-# PULSE — landing page (v4.2)
+# PULSE — landing page (v4.3)
 
 **Flat layout:** every file sits in one folder. No sub-folders.
+
+## What changed in v4.3 (level-up)
+- New **Features** section (Vibe Colors, Synced Lyrics, Cinema mode, Parametric EQ, local library) · 3-step **install guide** in Get it · new **FAQ** (pure HTML, works without JS, FAQPage JSON-LD) · reading-progress bar · nav + numbering updated.
+- "Free download" wording removed (not confirmed) — it now says "Windows · v2.44.15".
 
 ## What changed in v4.2
 - Steam and Microsoft Store cards removed. One **GitHub** card now links to
@@ -11,8 +15,8 @@
 
 ## Section tags
 Every section has an `id`, a `data-section="…"` attribute and an `<!-- [SECTION: …] -->` comment in `index.html`:
-`header · hero · ticker · manifesto · experience · mobile · get · social · footer`.
-Files that belong to one section carry its name: `get-styles.css` (Get it), `mobile-styles.css` (Mobile), `experience-shot-*.webp` (Experience screenshot).
+`header · hero · ticker · manifesto · features · experience · mobile · get · faq · social · footer`.
+Files that belong to one section carry its name: `features-styles.css` (Features), `faq-styles.css` (FAQ), `get-styles.css` (Get it), `mobile-styles.css` (Mobile), `experience-shot-*.webp` (Experience screenshot).
 Shared files stay generic: `index.html`, `404.html`, `styles.css`, `script.js`, `boot.js`, `site-*`
 
 ## Files

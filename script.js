@@ -39,6 +39,12 @@
     revealItems.forEach(el => el.classList.add("visible"));
   }
 
+  // Reading progress bar (one CSS variable, passive listener).
+  if (!reducedMotion) {
+    const setProgress = () => { const max = document.documentElement.scrollHeight - innerHeight; document.documentElement.style.setProperty("--sp", max > 0 ? (scrollY / max).toFixed(4) : "0"); };
+    addEventListener("scroll", setProgress, { passive: true }); setProgress();
+  }
+
   // Scroll-linked motion of the hero object (replaces the former GSAP ScrollTrigger; one passive listener + rAF).
   const hero = $(".hero");
   if (hero && !reducedMotion) {
