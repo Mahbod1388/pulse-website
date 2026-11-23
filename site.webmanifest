@@ -1,7 +1,7 @@
 {
   "name": "PULSE",
   "short_name": "PULSE",
-  "description": "A new desktop music experience. Launching November 22, 2026.",
+  "description": "A new desktop music experience. Download free from GitHub. Mobile version coming soon.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#080908",
