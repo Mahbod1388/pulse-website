@@ -38,7 +38,10 @@
   /* Set the vibe: the picked song recolors the whole page and speeds the bars up or down */
   const songs = $$('.song');
   const spec = $('#spectrum');
-  const N = innerWidth < 560 ? 36 : 72;
+  const phone = innerWidth < 760;
+  const N = phone ? 32 : 72;
+  const gap = phone ? 33 : 0;                  // ~30 fps on phones, they have less to spare
+  let last = 0;
   const bars = [];
   for (let i = 0; i < N; i++) { const b = document.createElement('i'); spec.appendChild(b); bars.push(b); }
   let speed = 1;
@@ -49,8 +52,9 @@
   }));
   let tick = 0, visible = true;
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(spec);
-  const draw = () => {
-    if (visible && !document.hidden) {
+  const draw = now => {
+    if (visible && !document.hidden && now - last >= gap) {
+      last = now;
       tick += 0.035 * speed;
       for (let i = 0; i < N; i++) {
         const x = i / N;

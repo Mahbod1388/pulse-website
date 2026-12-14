@@ -232,3 +232,49 @@ details a { color: var(--acid); text-decoration: underline; }
 /* readability over the colour blobs */
 .cell-vibe .cell-art { opacity: .5; }
 .cell h3, .cell p { position: relative; }
+
+/* ---------- phone tuning ---------- */
+html { -webkit-tap-highlight-color: transparent; }
+.nf { min-height: 100svh; }
+.bar { padding-left: max(var(--pad), env(safe-area-inset-left)); padding-right: max(var(--pad), env(safe-area-inset-right)); }
+.foot { padding-bottom: max(34px, env(safe-area-inset-bottom)); }
+/* hover effects only where there is a real hover; touch gets a press state instead */
+@media (hover: none) {
+  .btn:hover, .song:hover, a.get-card:hover { transform: none; box-shadow: none; }
+  .hero-shot:hover img { transform: none; }
+  .btn:active, .song:active, a.get-card:active { transform: scale(.97); }
+}
+@media (max-width: 760px) {
+  /* cheaper to paint: no film grain, no live blur, no glass bar */
+  .grain { display: none; }
+  .bar { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(7, 8, 6, .96); height: 64px; }
+  .nav { top: 64px; }
+  .vibe-art i { filter: none; animation: none; opacity: .55; }
+  .shot-glow { filter: none; }
+  .btn { padding: 18px 22px; min-height: 52px; }
+  .cta .btn { flex: 1 1 100%; justify-content: space-between; }
+  .song { min-height: 56px; }
+  .nav a { min-height: 56px; display: flex; align-items: center; }
+  summary { padding-block: 20px; min-height: 56px; }
+  .sec { padding-block: 64px; }
+  .head { margin-bottom: 28px; }
+  .cell { min-height: 0; padding: 22px; }
+  .cell-art { min-height: 96px; }
+  .hero { padding-top: 22px; }
+  .h1 { margin-top: 18px; }
+  .hero-shot img { border-radius: 10px; }
+  .mobile-in { padding-block: 64px; }
+  .pg-body { width: min(240px, 64vw); }
+  .signal h2 { font-size: clamp(2.6rem, 14vw, 4rem); }
+}
+@media (max-width: 380px) {
+  .h1 { font-size: 4.1rem; }
+  .big, .soon-title { font-size: 3rem; }
+  .song { flex-basis: 100%; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero-grid, .mobile-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .h1 { font-size: 4rem; }
+}
+.brand { min-height: 44px; }
+.bar-cta { min-height: 44px; display: inline-flex; align-items: center; }
