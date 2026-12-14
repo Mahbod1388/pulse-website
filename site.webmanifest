@@ -1,11 +1,11 @@
 {
   "name": "PULSE",
   "short_name": "PULSE",
-  "description": "An offline music player for Android that takes its colors from the song you're playing.",
+  "description": "A music player for Windows with vibe colors and synced lyrics. Mobile version coming soon.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0a0818",
-  "theme_color": "#0a0818",
+  "background_color": "#070806",
+  "theme_color": "#070806",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }

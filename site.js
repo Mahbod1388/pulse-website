@@ -1,118 +1,73 @@
-/* PULSE site v5. No inline styles anywhere: dynamic values go through the CSSOM (CSP-safe). */
+/* PULSE site v6. No inline styles: dynamic values go through the CSSOM (CSP-safe). */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const root = document.documentElement;
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- the whole page takes its hue from the cover ---------- */
-  const swatches = $$('.sw');
-  swatches.forEach(b => b.style.setProperty('--sh', b.dataset.h));
-  function setHue(h) {
-    root.style.setProperty('--h', String(h));
-    swatches.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.h) === Number(h))));
-  }
+  /* mobile menu */
+  const btn = $('.menu'), nav = $('#nav');
+  const setMenu = o => { nav.classList.toggle('open', o); btn.setAttribute('aria-expanded', String(o)); btn.setAttribute('aria-label', o ? 'Close navigation' : 'Open navigation'); };
+  btn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  $$('a', nav).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); btn.focus(); } });
+  document.addEventListener('click', e => { if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) setMenu(false); });
 
-  /* ---------- cover picker: hero phone + widget mock follow the cover ---------- */
-  const art = ['art-0', 'art-1', 'art-2', 'art-3'];
-  const swapArt = (el, i) => { if (!el) return; art.forEach(c => el.classList.remove(c)); el.classList.add(art[i]); };
-  const names = { npTitle: $('#npTitle'), npArtist: $('#npArtist'), wTitle: $('#wTitle'), wArtist: $('#wArtist') };
-  $$('input[name="cover"]').forEach(inp => {
-    inp.addEventListener('change', () => {
-      if (!inp.checked) return;
-      const i = Number(inp.value);
-      setHue(inp.dataset.h);
-      swapArt($('#npArt'), i); swapArt($('#wArt'), i);
-      names.npTitle.textContent = names.wTitle.textContent = inp.dataset.title;
-      names.npArtist.textContent = names.wArtist.textContent = inp.dataset.artist;
-    });
-  });
+  /* reveal on scroll (content is only hidden while JS runs) */
+  $$('.cell, .exp-list li, .get-card, .steps li, .faq-list details, .head, .big, .idea-text').forEach(el => el.classList.add('rv'));
+  const rvs = $$('.rv');
+  if ('IntersectionObserver' in window && !calm) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    rvs.forEach((el, i) => { el.style.setProperty('transition-delay', (i % 3) * 70 + 'ms'); io.observe(el); });
+  } else rvs.forEach(el => el.classList.add('in'));
 
-  /* ---------- lyric loop: Now Playing demo + widget mock ---------- */
-  const lines = $$('.ld');
-  const wL = $('#wLyr'), wL2 = $('#wLyr2');
-  const text = lines.map(l => ({ t: l.textContent, rtl: l.getAttribute('dir') === 'rtl' }));
-  let cur = 0;
-  function showLine(i) {
-    lines.forEach((l, k) => l.classList.toggle('on', k === i));
-    const a = text[i], b = text[(i + 1) % text.length];
-    [[wL, a], [wL2, b]].forEach(([el, v]) => {
-      if (!el) return;
-      el.textContent = v.t;
-      if (v.rtl) { el.setAttribute('dir', 'rtl'); el.setAttribute('lang', 'fa'); } else { el.removeAttribute('dir'); el.removeAttribute('lang'); }
-    });
-  }
-  showLine(0);
-  if (!calm && lines.length) {
-    setInterval(() => {
-      if (document.hidden) return;
-      cur = (cur + 1) % lines.length;
-      if (wL) wL.style.setProperty('opacity', '0');
-      if (wL2) wL2.style.setProperty('opacity', '0');
-      setTimeout(() => { showLine(cur); if (wL) wL.style.removeProperty('opacity'); if (wL2) wL2.style.removeProperty('opacity'); }, 260);
-    }, 2600);
+  /* scroll progress + hero parallax */
+  if (!calm) {
+    let t = false;
+    const upd = () => {
+      t = false;
+      const max = root.scrollHeight - innerHeight;
+      root.style.setProperty('--sp', max > 0 ? (scrollY / max).toFixed(4) : '0');
+      root.style.setProperty('--hp', Math.min(1, scrollY / Math.max(1, innerHeight)).toFixed(3));
+    };
+    addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
   }
 
-  /* ---------- assistant demo: type, think, answer, card ---------- */
-  const body = $('#chatBody');
-  const script = [
-    { me: 'chill mix for 45 minutes', ai: 'Made “Chill mix · 45m” with 12 songs.', card: ['Chill mix · 45m', '12 songs · 46 min'] },
-    { me: 'ترکیب سه خواننده برای رانندگی', fa: true, ai: 'ساختم: «رانندگی» با ۱۸ آهنگ.', card: ['رانندگی', '18 songs · 1 h 12 min'] },
-    { me: 'something like this song', ai: 'Found 15 songs with the same feel. Saved as “Like Blue Hour Static”.', card: ['Like Blue Hour Static', '15 songs · 55 min'] }
-  ];
-  const faces = ['🎧', '🎵', '🌙', '✨'];
-  const phrases = ['Listening…', 'Digging through your songs…', 'Mixing it up…', 'Almost there…'];
-  const wait = ms => new Promise(r => setTimeout(r, ms));
-  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-
-  function cardNode(c) {
-    const card = el('div', 'pl-card');
-    const a = el('span', 'pl-art'); for (let i = 0; i < 4; i++) a.appendChild(el('i'));
-    const m = el('div'); m.appendChild(el('b', null, c[0])); m.appendChild(el('small', null, c[1]));
-    const bt = el('span', 'pl-btns'); bt.appendChild(el('em', null, 'Play')); bt.appendChild(el('em', null, 'Shuffle'));
-    card.append(a, m, bt); return card;
-  }
-  function thinking() {
-    const t = el('div', 'think');
-    const f = el('span', 'face', faces[0]); const s = el('span', 'txt', phrases[0]);
-    const eq = el('span', 'eq'); for (let i = 0; i < 4; i++) eq.appendChild(el('i'));
-    t.append(f, s, eq);
-    let k = 0; t._timer = setInterval(() => { k++; f.textContent = faces[k % faces.length]; s.textContent = phrases[k % phrases.length]; }, 650);
-    return t;
-  }
-  let running = false, stop = false;
-  async function play() {
-    if (running) return; running = true; stop = false; let n = 0;
-    while (!stop) {
-      const s = script[n % script.length]; n++;
-      body.replaceChildren();
-      await wait(500); if (stop) break;
-      const me = el('div', 'msg me' + (s.fa ? ' fa' : ''), s.me); if (s.fa) { me.setAttribute('dir', 'rtl'); me.setAttribute('lang', 'fa'); }
-      body.appendChild(me);
-      await wait(350);
-      const th = thinking(); body.appendChild(th);
-      await wait(1900); clearInterval(th._timer); th.remove(); if (stop) break;
-      const ai = el('div', 'msg ai' + (s.fa ? ' fa' : ''), s.ai); if (s.fa) { ai.setAttribute('dir', 'rtl'); ai.setAttribute('lang', 'fa'); }
-      body.appendChild(ai);
-      await wait(450); body.appendChild(cardNode(s.card));
-      await wait(4200);
-    }
-    running = false;
-  }
-  const chat = $('#chat');
-  if (chat && body && !calm && 'IntersectionObserver' in window) {
-    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) play(); else stop = true; }), { threshold: .35 }).observe(chat);
-  }
-
-  /* ---------- looks demo ---------- */
-  swatches.forEach(b => b.addEventListener('click', () => setHue(b.dataset.h)));
-  const stage = $('.looks-stage');
-  const corners = $$('.seg [data-r]');
-  corners.forEach(b => b.addEventListener('click', () => {
-    corners.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    if (stage) stage.style.setProperty('--lr', b.dataset.r + 'px');
+  /* Set the vibe: the picked song recolors the whole page and speeds the bars up or down */
+  const songs = $$('.song');
+  const spec = $('#spectrum');
+  const N = innerWidth < 560 ? 36 : 72;
+  const bars = [];
+  for (let i = 0; i < N; i++) { const b = document.createElement('i'); spec.appendChild(b); bars.push(b); }
+  let speed = 1;
+  songs.forEach(s => s.addEventListener('click', () => {
+    songs.forEach(x => x.setAttribute('aria-pressed', String(x === s)));
+    root.style.setProperty('--vh', s.dataset.h);
+    speed = Number(s.dataset.bpm);
   }));
-  const glass = $('#glass');
-  if (glass) glass.addEventListener('input', () => root.style.setProperty('--glass-a', String(glass.value / 100)));
+  let tick = 0, visible = true;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(spec);
+  const draw = () => {
+    if (visible && !document.hidden) {
+      tick += 0.035 * speed;
+      for (let i = 0; i < N; i++) {
+        const x = i / N;
+        const env = 0.55 + 0.45 * Math.sin(x * Math.PI);                       // taller in the middle
+        const v = (Math.sin(tick * 3 + i * .55) + Math.sin(tick * 1.7 - i * .23) + 2) / 4;
+        bars[i].style.setProperty('height', (6 + 94 * env * v * v).toFixed(1) + '%');
+      }
+    }
+    requestAnimationFrame(draw);
+  };
+  if (calm) bars.forEach((b, i) => b.style.setProperty('height', (20 + 60 * Math.abs(Math.sin(i * .4))).toFixed(0) + '%'));
+  else requestAnimationFrame(draw);
+
+  /* lyric line in the Synced lyrics tile */
+  const lyr = $$('.lyr');
+  if (lyr.length) {
+    let k = 0; lyr[0].classList.add('on');
+    if (!calm) setInterval(() => { if (document.hidden) return; lyr[k].classList.remove('on'); k = (k + 1) % lyr.length; lyr[k].classList.add('on'); }, 2200);
+  }
 })();
