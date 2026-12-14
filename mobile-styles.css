@@ -1,4 +1,0 @@
-/* "Mobile" section only (coming soon). Shared tokens and layout come from styles.css. */
-.mobile-points{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px;padding:0}
-.mobile-points li{padding:9px 14px;border:1.5px solid #18200f55;font:500 11px var(--mono);letter-spacing:1px;color:#18200f}
-@media(max-width:650px){.mobile-points{gap:8px;margin-bottom:24px}.mobile-points li{padding:8px 11px}}
