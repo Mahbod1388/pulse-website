@@ -28,8 +28,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <script src="boot.js"></script>
-  <link rel="stylesheet" href="site.css?v=6.0.0">
-  <script defer src="site.js?v=6.0.0"></script>
+  <link rel="stylesheet" href="site.css?v=7.0.0">
+  <script defer src="site.js?v=7.0.0"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which devices does PULSE run on?","acceptedAnswer":{"@type":"Answer","text":"PULSE is a desktop app for Windows. A mobile version is coming soon, starting with Android. Follow the official Instagram page to hear first."}},{"@type":"Question","name":"Where do I download it?","acceptedAnswer":{"@type":"Answer","text":"From the official GitHub release page linked in the Get it section. That is the only official download."}},{"@type":"Question","name":"How do I get updates?","acceptedAnswer":{"@type":"Answer","text":"New versions are published on the same GitHub release page. News and previews are posted on Instagram (@pulse_officialy)."}},{"@type":"Question","name":"I found a bug or have an idea. Who do I tell?","acceptedAnswer":{"@type":"Answer","text":"Write to pulse.supportt@gmail.com or send a message on Instagram."}}]},{"@type":"WebSite","name":"PULSE","url":"https://pulse-website-d0n.pages.dev/"},{"@type":"SoftwareApplication","name":"PULSE","applicationCategory":"MultimediaApplication","operatingSystem":"Windows","softwareVersion":"2.44.15","downloadUrl":"https://github.com/Mahbod1388/PULSE_Installer/releases/tag/v2.44.15","description":"A desktop music player with vibe colors, synced lyrics, Cinema mode and a parametric equalizer.","image":"https://pulse-website-d0n.pages.dev/og-image.png"}]}</script>
 </head>
 <body>
@@ -40,7 +40,7 @@
   <header class="bar">
     <a class="brand" href="#top" aria-label="PULSE, back to the top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>PULSE<sup>®</sup></span></a>
     <nav class="nav" id="nav" aria-label="Main navigation">
-      <a href="#features">Features</a><a href="#experience">Experience</a><a href="#mobile">Mobile</a><a href="#get">Get it</a><a href="#faq">FAQ</a>
+      <a href="#features">Features</a><a href="#demo">Demo</a><a href="#studio">Studio</a><a href="#get">Get it</a><a href="changelog.html">Changelog</a><a href="faq.html">FAQ</a>
     </nav>
     <a class="bar-cta" href="#get">DOWNLOAD <span aria-hidden="true">↓</span></a>
     <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
@@ -138,6 +138,93 @@
       </div>
     </section>
 
+    <!-- [SECTION: stats] -->
+    <div class="sec stats-wrap" data-section="stats">
+      <div class="stats" role="list">
+        <div role="listitem"><b data-to="5">5</b><span>lyric animations</span></div>
+        <div role="listitem"><b data-to="13">13</b><span>share card styles</span></div>
+        <div role="listitem"><b data-to="7">7</b><span>video lengths, 15 s to 2 min</span></div>
+        <div role="listitem"><b data-to="0">0</b><span>accounts needed</span></div>
+      </div>
+    </div>
+
+    <!-- [SECTION: demo] -->
+    <section class="demo sec" id="demo" data-section="demo">
+      <h2 class="head">Try the phone app</h2>
+      <div class="demo-grid">
+        <div class="demo-copy">
+          <p class="lede">A live mock of PULSE on Android. Nothing to install: press play, pick a song, flip a setting.</p>
+          <ul>
+            <li>Tap a song in <b>Songs</b>. The whole screen changes color to match it.</li>
+            <li>Press play to start the sound bars and the synced lyrics.</li>
+            <li>Open <b>Settings</b> and switch Always shuffle on or off.</li>
+          </ul>
+          <p class="dim">This is a drawn demo with made-up songs, not a recording of the app.</p>
+        </div>
+        <div class="ph" id="ph" data-hue="72">
+          <div class="ph-top" aria-hidden="true"></div>
+          <div class="scr on" id="s-player" role="tabpanel" aria-label="Now Playing">
+            <div class="art"><b id="pl-l">C</b></div>
+            <div class="pl-meta"><strong id="pl-t">Citrus Radio</strong><span id="pl-a">Salt Radio</span></div>
+            <p class="pl-lyric" id="pl-ly" aria-live="off">I keep driving through the night</p>
+            <div class="pl-bar" aria-hidden="true"><i id="pl-p"></i></div>
+            <div class="eqv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="pl-ctl"><button type="button" class="pv" aria-label="Previous song"></button><button type="button" class="pp" id="pl-pp" aria-label="Play"></button><button type="button" class="nx" aria-label="Next song"></button></div>
+          </div>
+          <div class="scr" id="s-songs" role="tabpanel" aria-label="Songs">
+            <h4>Songs</h4>
+            <div class="rows" id="rows"></div>
+          </div>
+          <div class="scr" id="s-lib" role="tabpanel" aria-label="Library">
+            <h4>Library</h4>
+            <div class="chips"><span class="on">Playlists</span><span>Albums</span><span>Artists</span></div>
+            <div class="pls"><div class="h-a">Most played</div><div class="h-b">Recently added</div><div class="h-c">Night drive</div><div class="h-d">Liked</div></div>
+          </div>
+          <div class="scr" id="s-set" role="tabpanel" aria-label="Settings">
+            <h4>Settings</h4>
+            <div class="setc">
+              <button type="button" aria-pressed="false"><span>Always shuffle</span><i class="sw"></i></button>
+              <button type="button" aria-pressed="true"><span>Skip silence</span><i class="sw"></i></button>
+              <button type="button" aria-pressed="true"><span>Pause when headphones unplug</span><i class="sw"></i></button>
+              <button type="button" aria-pressed="false"><span>Keep screen on</span><i class="sw"></i></button>
+            </div>
+          </div>
+          <div class="ph-tabs" role="tablist" aria-label="Phone app tabs">
+            <button type="button" role="tab" aria-selected="true" data-s="s-player">Home</button>
+            <button type="button" role="tab" aria-selected="false" data-s="s-songs">Songs</button>
+            <button type="button" role="tab" aria-selected="false" data-s="s-lib">Library</button>
+            <button type="button" role="tab" aria-selected="false" data-s="s-set">Settings</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [SECTION: gallery] -->
+    <section class="gallery sec" id="gallery" data-section="gallery">
+      <h2 class="head">Share it your way</h2>
+      <div class="gal" tabindex="0" role="region" aria-label="Share card styles. Scroll sideways.">
+        <figure><div class="ph still" data-hue="72"><div class="ph-top" aria-hidden="true"></div><div class="scr"><div class="cardx"><div class="art"><b>C</b></div><strong>Citrus Radio</strong><span>Salt Radio</span><div class="dots"><i></i><i></i><i></i></div></div></div></div><figcaption><b>Card</b>Cover, title and three colors from the song.</figcaption></figure>
+        <figure><div class="ph still" data-hue="268"><div class="ph-top" aria-hidden="true"></div><div class="scr"><div class="cardx glass"><p>Hold the silence a little longer</p><strong>Blue Hour</strong><span>Quiet Arcade</span></div></div></div><figcaption><b>Glass lyric</b>Your favorite line on frosted color.</figcaption></figure>
+        <figure><div class="ph still" data-hue="16"><div class="ph-top" aria-hidden="true"></div><div class="scr"><div class="cardx cut"><div class="art"><b>M</b></div><strong>Midnight Drive</strong><span>Aria Vale</span></div></div></div><figcaption><b>Cutout PNG</b>Transparent background, ready for stories.</figcaption></figure>
+        <figure><div class="ph still" data-hue="176"><div class="ph-top" aria-hidden="true"></div><div class="scr"><h4>Share studio</h4><div class="chips"><span class="on">Card</span><span>Glass</span><span>Video</span></div><div class="setc"><button type="button" aria-pressed="true" tabindex="-1"><span>Particles</span><i class="sw"></i></button><button type="button" aria-pressed="true" tabindex="-1"><span>PULSE end tag</span><i class="sw"></i></button><button type="button" aria-pressed="false" tabindex="-1"><span>Progress bar</span><i class="sw"></i></button></div></div></div><figcaption><b>Lyric video</b>Five animations, seven lengths, your own look.</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- [SECTION: studio] -->
+    <section class="studio sec" id="studio" data-section="studio">
+      <h2 class="head">Make a share card</h2>
+      <div class="studio-grid">
+        <form class="sform" id="sform">
+          <label for="c-title">Song title<input type="text" id="c-title" value="Citrus Radio" maxlength="60" autocomplete="off"></label>
+          <label for="c-artist">Artist<input type="text" id="c-artist" value="Salt Radio" maxlength="60" autocomplete="off"></label>
+          <fieldset><legend>Style</legend><div class="seg" id="c-style"><button type="button" aria-pressed="true" data-v="card">Card</button><button type="button" aria-pressed="false" data-v="glass">Glass</button><button type="button" aria-pressed="false" data-v="bold">Bold</button></div></fieldset>
+          <label for="c-hue">Color<input type="range" id="c-hue" min="0" max="360" value="72"></label>
+          <div><button type="button" class="btn" id="c-dl">Download PNG <span aria-hidden="true">↓</span></button></div>
+        </form>
+        <div class="sprev"><canvas id="c-cv" width="1080" height="1350" role="img" aria-label="Preview of your share card"></canvas><p>Drawn in your browser. Nothing is uploaded. Picking a song in Set the vibe also sets the color here.</p></div>
+      </div>
+    </section>
+
     <!-- [SECTION: experience] -->
     <section class="experience sec" id="experience" data-section="experience">
       <h2 class="head">Made for the moment</h2>
@@ -217,7 +304,7 @@
   <footer class="foot">
     <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>PULSE<sup>®</sup></span></a>
     <nav class="foot-links" aria-label="Footer">
-      <a href="#get">Get it</a><a href="#faq">FAQ</a><a href="#mobile">Mobile</a>
+      <a href="#get">Get it</a><a href="faq.html">FAQ</a><a href="changelog.html">Changelog</a><a href="privacy.html">Privacy</a><a href="fa/">فارسی</a>
       <a href="https://www.instagram.com/pulse_officialy/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
       <a href="mailto:pulse.supportt@gmail.com">Support ↗</a>
     </nav>
