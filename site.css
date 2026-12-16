@@ -333,7 +333,7 @@ button[aria-pressed="true"] .sw { background: var(--acid); } button[aria-pressed
 .demo-copy ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; color: var(--muted); font-size: .95rem; }
 .demo-copy li { padding-left: 22px; position: relative; } .demo-copy li::before { content: ""; position: absolute; left: 0; top: .6em; width: 10px; height: 2px; background: var(--acid); }
 
-.gal { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 22px; margin: 0 calc(var(--pad) * -1); padding-inline: var(--pad); scrollbar-color: var(--acid-line) transparent; }
+.gal { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 22px; margin: 0; scrollbar-color: var(--acid-line) transparent; }
 .gal figure { margin: 0; flex: none; width: min(78vw, 270px); scroll-snap-align: start; display: grid; gap: 12px; }
 .gal figcaption { font-size: .85rem; color: var(--muted); }
 .gal figcaption b { display: block; color: var(--paper); font: 700 15px var(--display); }
@@ -393,3 +393,8 @@ html[dir="rtl"] .faq-list summary { text-align: right; }
 .gal { align-items: flex-start; }
 .ph-tabs button { font-size: 9.5px; letter-spacing: 0; padding-inline: 0; }
 .demo-grid { align-items: start; } .demo-copy { padding-top: 8px; }
+
+html { overflow-x: hidden; max-width: 100%; }
+.demo-grid > *, .studio-grid > *, .stats > * { min-width: 0; }
+.sprev canvas { max-width: 100%; }
+@media (max-width: 960px) { .demo-copy { max-width: none; } .demo-grid { gap: 32px; } }
