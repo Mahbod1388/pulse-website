@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS login_codes (
   email   TEXT PRIMARY KEY,
   code_h  TEXT NOT NULL,                   -- hash of the 6-digit code (never the code itself)
   link_h  TEXT NOT NULL,                   -- hash of the one-time link token
+  ch      TEXT NOT NULL DEFAULT '',         -- sha256 of a secret the app keeps; the link only works with it
   expires INTEGER NOT NULL,
   tries   INTEGER NOT NULL DEFAULT 0
 );

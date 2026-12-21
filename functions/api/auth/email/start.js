@@ -8,10 +8,12 @@ export async function onRequestPost({ request, env }) {
   if (!validEmail(email)) return bad('Enter a valid email.');
   if (!(await limit(env, 'ip:' + clientIp(request), 20, 3600)) || !(await limit(env, 'em:' + email, 5, 3600))) return bad('Too many tries. Wait a little and try again.', 429);
 
+  const ch = String(body.challenge || '');
+  if (!/^[A-Za-z0-9_-]{43}$/.test(ch)) return bad('Update PULSE to sign in.');
   const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
   const link = token(24);
-  await env.DB.prepare('INSERT OR REPLACE INTO login_codes(email,code_h,link_h,expires,tries) VALUES(?,?,?,?,0)')
-    .bind(email, await sha(env, 'c:' + email + ':' + code), await sha(env, 'l:' + link), now() + 600).run();
+  await env.DB.prepare('INSERT OR REPLACE INTO login_codes(email,code_h,link_h,ch,expires,tries) VALUES(?,?,?,?,?,0)')
+    .bind(email, await sha(env, 'c:' + email + ':' + code), await sha(env, 'l:' + link), ch, now() + 600).run();
 
   const origin = new URL(request.url).origin;
   const html = `<div style="font-family:system-ui,sans-serif;max-width:420px;margin:auto;padding:24px">

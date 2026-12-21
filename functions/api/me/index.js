@@ -39,3 +39,6 @@ export async function onRequestDelete({ request, env }) {
   ]);
   return json({ ok: true });
 }
+
+// Some phones cannot send PATCH, so POST does the same thing.
+export const onRequestPost = onRequestPatch;
