@@ -398,3 +398,15 @@ html { overflow-x: hidden; max-width: 100%; }
 .demo-grid > *, .studio-grid > *, .stats > * { min-width: 0; }
 .sprev canvas { max-width: 100%; }
 @media (max-width: 960px) { .demo-copy { max-width: none; } .demo-grid { gap: 32px; } }
+
+/* account entry points */
+.bar-acct { background: var(--acid); color: var(--ink); border-color: var(--acid); margin-left: auto; }
+.nav + .bar-acct { margin-left: 0; }
+.bar-acct:hover { background: transparent; color: var(--acid); }
+.acc-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(20px, 4vw, 56px); align-items: start; }
+.acc-lead { font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--paper); max-width: 34ch; }
+.acc-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; color: var(--muted); }
+.acc-list li { padding-left: 22px; position: relative; } .acc-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--acid); }
+.acc-list b { color: var(--paper); font-weight: 600; }
+.acc-btns { grid-column: 1 / -1; margin-top: 8px; }
+@media (max-width: 760px) { .acc-grid { grid-template-columns: 1fr; } .bar-acct { padding: 12px 12px; } }
