@@ -60,7 +60,8 @@ export async function authUser(env, request) {
   return (await env.DB.prepare('SELECT u.* FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.h=? AND s.expires>?')
     .bind(await sha(env, 's:' + m[1]), now()).first()) || null;
 }
-export const publicUser = (u) => ({ id: u.id, email: u.email, name: u.name, handle: u.handle, public: !!u.is_public, bio: u.bio, google: !!u.google_sub });
+export const publicUser = (u) => ({ id: u.id, email: u.email, name: u.name, handle: u.handle, public: !!u.is_public, bio: u.bio, google: !!u.google_sub,
+  username: u.email.endsWith('@pw.pulse.invalid') ? u.email.split('@')[0] : '' });
 
 /** Finds the person by Google id or email (creating them on first sign-in). */
 export async function upsertUser(env, { email, name, googleSub }) {

@@ -32,3 +32,7 @@ CREATE TABLE IF NOT EXISTS stats (
   updated INTEGER NOT NULL
 );
 CREATE TABLE IF NOT EXISTS rl (k TEXT PRIMARY KEY, n INTEGER NOT NULL, reset INTEGER NOT NULL);
+
+-- Username and password sign-in (no email needed)
+CREATE TABLE IF NOT EXISTS pw (username TEXT PRIMARY KEY, user_id TEXT NOT NULL, salt TEXT NOT NULL, hash TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS pw_user ON pw(user_id);

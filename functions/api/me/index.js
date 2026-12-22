@@ -34,6 +34,7 @@ export async function onRequestDelete({ request, env }) {
   await env.DB.batch([
     env.DB.prepare('DELETE FROM sessions WHERE user_id=?').bind(u.id),
     env.DB.prepare('DELETE FROM stats WHERE user_id=?').bind(u.id),
+    env.DB.prepare('DELETE FROM pw WHERE user_id=?').bind(u.id),
     env.DB.prepare('DELETE FROM login_codes WHERE email=?').bind(u.email),
     env.DB.prepare('DELETE FROM users WHERE id=?').bind(u.id),
   ]);
