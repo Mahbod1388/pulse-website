@@ -6,17 +6,21 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="account.css?v=2">
+<link rel="stylesheet" href="site.css?v=7.0.2"><link rel="stylesheet" href="account.css?v=3">
 <script src="boot.js"></script>
 </head><body class="acct">
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<a class="acct-home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>PULSE</a>
-<main class="stage"><section class="card" aria-live="polite">
-  <div class="avatar" id="av" aria-hidden="true">P</div>
-  <h1 id="name">Loading…</h1><p class="sub" id="handle"></p><p class="bio" id="bio"></p>
+<main class="pub">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>PULSE<sup>®</sup></a>
+  <article class="pass" aria-live="polite">
+    <div class="pass-top"><span>PULSE member</span><span>Public</span></div>
+    <h2 id="name">Loading</h2>
+    <p class="pass-user" id="handle"></p>
+    <p class="bio" id="bio"></p>
+    <canvas id="sig" aria-hidden="true"></canvas>
+  </article>
   <div class="pub-stats" id="stats" hidden></div>
   <p class="fine" id="note"></p>
-  <p class="links"><a href="/">Get PULSE</a></p>
-</section></main>
-<script src="profile.js"></script>
+  <p class="get"><a class="cta" href="/#get"><span>Get PULSE</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></a></p>
+</main>
+<script src="wave.js?v=3"></script><script src="profile.js?v=3"></script>
 </body></html>

@@ -8,47 +8,55 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="account.css?v=2">
+<link rel="stylesheet" href="site.css?v=7.0.2"><link rel="stylesheet" href="account.css?v=3">
 <script src="boot.js"></script>
 </head><body class="acct">
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<a class="acct-home" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>PULSE</a>
-<main class="stage">
-  <section class="card" id="card" aria-live="polite">
-    <div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="shell">
+  <section class="side">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>PULSE<sup>®</sup></a>
+    <div class="hero-copy">
+      <h1 id="h-title" aria-live="polite">Pick up where you left off.</h1>
+      <p id="h-sub">Your profile page and your name, on every device you use PULSE on.</p>
+    </div>
+    <canvas id="wave" aria-hidden="true"></canvas>
+  </section>
 
-    <div id="v-auth">
-      <h1 id="t-title">Welcome back</h1>
-      <p class="sub" id="t-sub">Sign in to your account</p>
+  <section class="panel" aria-live="polite">
+    <div id="v-auth" class="view">
       <form id="f-auth" novalidate>
-        <label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.3 0-8 1.7-8 5v1h16v-1c0-3.3-4.7-5-8-5z"/></svg>
-          <input id="i-user" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="Username" aria-label="Username"></label>
-        <label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9V6z"/></svg>
-          <input id="i-pass" type="password" autocomplete="current-password" maxlength="100" placeholder="Password (8+ characters)" aria-label="Password">
+        <label class="fld"><span>Username</span>
+          <input id="i-user" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" inputmode="text"></label>
+        <label class="fld"><span>Password</span>
+          <input id="i-pass" type="password" autocomplete="current-password" maxlength="100">
           <button type="button" class="eye" id="b-eye" aria-label="Show password">Show</button></label>
+        <p class="hint" id="hint">8 characters or more.</p>
         <p class="msg" id="msg" role="alert"></p>
-        <button class="go" id="b-go" type="submit"><span id="b-go-t">Sign in</span><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b></button>
+        <button class="cta" id="b-go" type="submit"><span id="b-go-t">Sign in</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></button>
       </form>
-      <p class="switch"><span id="t-sw">New here?</span> <button type="button" class="link" id="b-sw">Create account</button></p>
-      <p class="fine">No password reset yet, so keep your password safe. It is stored only as a one-way hash.</p>
+      <p class="switch"><span id="t-sw">New to PULSE?</span> <button type="button" class="link" id="b-sw">Create an account</button></p>
+      <p class="fine">There is no password reset yet, so keep your password safe. We store only a one-way hash of it, never the password.</p>
     </div>
 
-    <div id="v-me" hidden>
-      <div class="avatar" id="av" aria-hidden="true">P</div>
-      <h1 id="m-name">Your account</h1>
-      <p class="sub" id="m-user"></p>
+    <div id="v-me" class="view" hidden>
+      <article class="pass" aria-label="Your PULSE pass">
+        <div class="pass-top"><span>PULSE member</span><span id="pass-vis">Private</span></div>
+        <h2 id="m-name">Your account</h2>
+        <p class="pass-user" id="m-user"></p>
+        <canvas id="sig" aria-hidden="true"></canvas>
+      </article>
       <form id="f-me" novalidate>
-        <label class="field plain"><span>Name</span><input id="p-name" maxlength="40" autocomplete="off"></label>
-        <label class="field plain"><span>Handle</span><input id="p-handle" maxlength="20" autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="letters, numbers, _"></label>
-        <label class="field plain"><span>Bio</span><input id="p-bio" maxlength="140" autocomplete="off"></label>
+        <label class="fld"><span>Name</span><input id="p-name" maxlength="40" autocomplete="off"></label>
+        <label class="fld"><span>Handle</span><input id="p-handle" maxlength="20" autocapitalize="none" spellcheck="false" autocomplete="off"></label>
+        <label class="fld"><span>Bio</span><input id="p-bio" maxlength="140" autocomplete="off"></label>
         <label class="tog"><input type="checkbox" id="p-pub"><i aria-hidden="true"></i><span><b>Public profile</b><small id="p-pub-t">Private. Only you can see it.</small></span></label>
         <p class="msg" id="m-msg" role="alert"></p>
-        <button class="go" type="submit"><span>Save changes</span><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></b></button>
+        <button class="cta" type="submit"><span>Save changes</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button>
       </form>
-      <p class="links"><a id="m-link" href="#" hidden>View my public page</a></p>
+      <p class="links"><a id="m-link" href="#" hidden>Open my public page</a></p>
       <div class="row2"><button class="ghost" id="b-out" type="button">Sign out</button><button class="ghost danger" id="b-del" type="button">Delete account</button></div>
     </div>
   </section>
-</main>
-<script src="account.js"></script>
+</div>
+<script src="wave.js?v=3"></script>
+<script src="account.js?v=3"></script>
 </body></html>

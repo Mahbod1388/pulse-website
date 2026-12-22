@@ -14,19 +14,24 @@
   }
   var offline = 'No connection. Check the internet and try again.';
   function show(id) {
-    ['v-auth', 'v-me'].forEach(function (v) { var el = $(v); el.hidden = v !== id; if (v === id) { el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); } });
+    ['v-auth', 'v-me'].forEach(function (v) { var el = $(v); el.hidden = v !== id; if (v === id) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; } });
   }
   function say(el, text, ok) { el.textContent = text || ''; el.classList.toggle('ok', !!ok); }
-  function shake() { var c = $('card'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); }
+  function shake() { var c = document.querySelector('.view:not([hidden])'); if (!c) return; c.classList.remove('card-shake'); void c.offsetWidth; c.classList.add('card-shake'); }
   function busy(btn, on) { btn.disabled = on; }
 
+  function headline(t, sub) {
+    var h = $('h-title'); h.textContent = '';
+    t.split(' ').forEach(function (w, i) { var sp = document.createElement('span'); sp.className = 'w'; sp.style.setProperty('--i', i); sp.textContent = w; h.append(sp, ' '); });
+    $('h-sub').textContent = sub;
+  }
   function mode(reg) {
     register = reg;
-    $('t-title').textContent = reg ? 'Create your account' : 'Welcome back';
-    $('t-sub').textContent = reg ? 'Pick a username and a password' : 'Sign in to your account';
+    headline(reg ? 'Make it yours.' : 'Pick up where you left off.', reg ? 'A username and a password is all it takes. No email, no phone number.' : 'Your profile page and your name, on every device you use PULSE on.');
     $('b-go-t').textContent = reg ? 'Create account' : 'Sign in';
-    $('t-sw').textContent = reg ? 'Already have one?' : 'New here?';
-    $('b-sw').textContent = reg ? 'Sign in' : 'Create account';
+    $('t-sw').textContent = reg ? 'Already have an account?' : 'New to PULSE?';
+    $('b-sw').textContent = reg ? 'Sign in' : 'Create an account';
+    $('hint').hidden = !reg;
     $('i-pass').autocomplete = reg ? 'new-password' : 'current-password';
     say($('msg'), '');
   }
@@ -46,7 +51,7 @@
     busy(b, true); say(m, '');
     api('POST', '/api/auth/password', { action: register ? 'register' : 'login', username: u, password: p })
       .then(function (r) {
-        if (r.ok && r.j.token) { setTok(r.j.token); $('i-pass').value = ''; fill(r.j.user); show('v-me'); }
+        if (r.ok && r.j.token) { setTok(r.j.token); $('i-pass').value = ''; wave.burst(); headline("You're in.", 'This is your PULSE pass. Edit your profile below.'); show('v-me'); fill(r.j.user); }
         else { say(m, r.j.error || 'Something went wrong. Try again.'); shake(); }
       }).catch(function () { say(m, offline); shake(); }).then(function () { busy(b, false); });
   });
@@ -54,8 +59,9 @@
   function fill(u) {
     user = u;
     var name = u.name || u.username || 'You';
-    $('av').textContent = (name[0] || 'P');
     $('m-name').textContent = name;
+    $('pass-vis').textContent = u.public ? 'Public' : 'Private';
+    if (window.PulseWave) PulseWave.signature($('sig'), u.username || u.handle || name);
     $('m-user').textContent = u.username ? '@' + u.username : 'Signed in';
     $('p-name').value = u.name || ''; $('p-handle').value = u.handle || ''; $('p-bio').value = u.bio || '';
     $('p-pub').checked = !!u.public; pubText();
@@ -70,7 +76,7 @@
     var m = $('m-msg');
     api('POST', '/api/me', { name: $('p-name').value, handle: $('p-handle').value, bio: $('p-bio').value, public: $('p-pub').checked }, true)
       .then(function (r) {
-        if (r.ok) { fill(r.j.user); say(m, 'Saved.', true); }
+        if (r.ok) { fill(r.j.user); wave.burst(); say(m, 'Saved.', true); }
         else { say(m, r.j.error || 'Could not save.'); shake(); if (r.status === 401) out(); }
       }).catch(function () { say(m, offline); });
   });
@@ -84,6 +90,8 @@
     api('DELETE', '/api/me', null, true).then(function (r) { if (r.ok) out(); else say($('m-msg'), r.j.error || 'Could not delete.'); }).catch(function () { say($('m-msg'), offline); });
   });
 
-  if (tok()) api('GET', '/api/me', null, true).then(function (r) { if (r.ok) { fill(r.j.user); show('v-me'); } else if (r.status === 401) setTok(null); }).catch(function () {});
+  if (tok()) api('GET', '/api/me', null, true).then(function (r) { if (r.ok) { headline('Welcome back.', 'This is your PULSE pass. Edit your profile below.'); show('v-me'); fill(r.j.user); } else if (r.status === 401) setTok(null); }).catch(function () {});
+  var wave = PulseWave.Wave($('wave'));
+  ['i-user', 'i-pass'].forEach(function (id) { var el = $(id); el.addEventListener('input', function () { wave.kick(.4); }); el.addEventListener('focus', function () { wave.focus(true); }); el.addEventListener('blur', function () { wave.focus(false); }); });
   mode(false);
 })();
