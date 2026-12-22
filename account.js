@@ -56,7 +56,7 @@
     var name = u.name || u.username || 'You';
     $('av').textContent = (name[0] || 'P');
     $('m-name').textContent = name;
-    $('m-user').textContent = u.username ? '@' + u.username : u.email;
+    $('m-user').textContent = u.username ? '@' + u.username : 'Signed in';
     $('p-name').value = u.name || ''; $('p-handle').value = u.handle || ''; $('p-bio').value = u.bio || '';
     $('p-pub').checked = !!u.public; pubText();
     var l = $('m-link');
