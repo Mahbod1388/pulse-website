@@ -1,4 +1,4 @@
-// Public profile page at /u/<handle>. Built on the server so it does not depend on redirects or relative paths.
+// Public profile page at /u/<handle> (also /u/<handle>/). Built on the server so it does not depend on redirects or relative paths.
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function page({ found, name, handle, bio, stats }) {
@@ -30,7 +30,8 @@ function page({ found, name, handle, bio, stats }) {
 }
 
 export async function onRequestGet({ params, env }) {
-  const h = String(params.handle || '').toLowerCase();
+  const seg = Array.isArray(params.path) ? params.path[0] : params.path;
+  const h = String(seg || '').toLowerCase();
   const headers = { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' };
   if (/^[a-z0-9_]{3,20}$/.test(h)) {
     const u = await env.DB.prepare('SELECT id,name,handle,bio FROM users WHERE handle=? AND is_public=1').bind(h).first();
