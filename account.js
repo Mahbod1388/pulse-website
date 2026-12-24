@@ -5,7 +5,6 @@
   var tok = function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   var setTok = function (t) { try { t ? localStorage.setItem(KEY, t) : localStorage.removeItem(KEY); } catch (e) {} };
   var offline = 'No connection. Check the internet and try again.';
-  var disc = PulseWave.Disc($('platter'), $('arm'));
 
   function api(method, path, body, auth) {
     var h = { 'accept': 'application/json' };
@@ -17,24 +16,20 @@
   function headline(t, sub) { $('h-title').textContent = t; $('h-sub').textContent = sub; }
   function show(id) {
     ['v-auth', 'v-me'].forEach(function (v) { var el = $(v); el.hidden = v !== id; if (v === id) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; } });
-    $('shell').classList.toggle('signed', id === 'v-me');
   }
   function say(el, text, ok) { el.textContent = text || ''; el.classList.toggle('ok', !!ok); }
   function shake() { var c = document.querySelector('.view:not([hidden])'); if (!c) return; c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); }
 
-  function moveInd() { var b = register ? $('tab-up') : $('tab-in'), i = $('seg-ind'); i.style.width = b.offsetWidth + 'px'; i.style.transform = 'translateX(' + b.offsetLeft + 'px)'; }
   function mode(reg) {
     register = reg;
     $('tab-in').setAttribute('aria-selected', String(!reg)); $('tab-up').setAttribute('aria-selected', String(reg));
-    headline(reg ? 'Make it yours.' : 'Pick up where you left off.', reg ? 'A username and a password is all it takes. No email, no phone number.' : 'Your profile and your listening, on every device you use PULSE on.');
-    $('b-go-t').textContent = reg ? 'Create account' : 'Sign in';
+    headline(reg ? 'Create your account' : 'Sign in', reg ? 'A username and a password is all it takes. No email, no phone number.' : 'Your profile and your listening, in one place.');
+    $('b-go').textContent = reg ? 'Create account' : 'Sign in';
     $('i-pass').autocomplete = reg ? 'new-password' : 'current-password';
-    $('hint').hidden = !reg; say($('msg'), ''); moveInd();
+    $('hint').hidden = !reg; say($('msg'), '');
   }
   $('tab-in').addEventListener('click', function () { mode(false); });
   $('tab-up').addEventListener('click', function () { mode(true); });
-  window.addEventListener('resize', moveInd);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInd);
 
   $('b-eye').addEventListener('click', function () {
     var p = $('i-pass'), s = p.type === 'password';
@@ -42,12 +37,6 @@
   });
   var lower = function () { this.value = this.value.toLowerCase().replace(/[^a-z0-9_]/g, ''); };
   $('i-user').addEventListener('input', lower); $('p-handle').addEventListener('input', lower);
-  ['i-user', 'i-pass'].forEach(function (id) {
-    var el = $(id);
-    el.addEventListener('input', function () { disc.kick(); });
-    el.addEventListener('focus', function () { disc.play(true); });
-    el.addEventListener('blur', function () { disc.play(false); });
-  });
 
   $('f-auth').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -57,7 +46,7 @@
     b.disabled = true; say(m, '');
     api('POST', '/api/auth/password', { action: register ? 'register' : 'login', username: u, password: p })
       .then(function (r) {
-        if (r.ok && r.j.token) { setTok(r.j.token); $('i-pass').value = ''; disc.burst(); enter(r.j.user, true); }
+        if (r.ok && r.j.token) { setTok(r.j.token); $('i-pass').value = ''; enter(r.j.user, true); }
         else { say(m, r.j.error || 'Something went wrong. Try again.'); shake(); }
       }).catch(function () { say(m, offline); shake(); }).then(function () { b.disabled = false; });
   });
@@ -86,7 +75,7 @@
     var m = $('m-msg');
     api('POST', '/api/me', { name: $('p-name').value, handle: $('p-handle').value, bio: $('p-bio').value, public: $('p-pub').checked }, true)
       .then(function (r) {
-        if (r.ok) { fill(r.j.user); disc.burst(); say(m, 'Saved.', true); api('GET', '/api/me/stats', null, true).then(function (x) { preview(x.ok ? x.j.stats : null); }); }
+        if (r.ok) { fill(r.j.user); say(m, 'Saved.', true); api('GET', '/api/me/stats', null, true).then(function (x) { preview(x.ok ? x.j.stats : null); }); }
         else { say(m, r.j.error || 'Could not save.'); shake(); if (r.status === 401) out(); }
       }).catch(function () { say(m, offline); });
   });

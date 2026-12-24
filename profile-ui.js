@@ -27,14 +27,13 @@
     root.textContent = '';
     var st = p.stats, wrap = h('div', 'prof');
     var head = h('header', 'p-head');
-    var disc = h('div', 'mini-disc'); disc.append(h('div', 'mini-label')); 
+    var disc = h('img', 'avatar'); disc.src = '/logo.png'; disc.alt = '';
     var who = h('div', 'p-who');
     who.append(h('h2', null, p.name), h('p', 'p-handle', '@' + p.handle));
     if (p.bio) who.append(h('p', 'p-bio', p.bio));
     if (st && st.persona) who.append(h('span', 'chip', st.persona));
     head.append(disc, who);
-    var sig = h('canvas', 'p-sig'); sig.setAttribute('aria-hidden', 'true');
-    wrap.append(head, sig);
+    wrap.append(head);
 
     if (!st || !st.minutes && !st.plays) {
       var e = h('div', 'empty'); e.append(h('b', null, 'No listening shared yet'), h('span', null, 'Stats appear here when this person turns on “Share my listening” in the PULSE app.'));
@@ -69,7 +68,6 @@
       }
     }
     root.append(wrap);
-    if (window.PulseWave) PulseWave.signature(sig, p.handle || p.name);
   }
   window.PulseProfile = { render: render };
 })();

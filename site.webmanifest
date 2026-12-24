@@ -1,11 +1,11 @@
 {
   "name": "PULSE",
   "short_name": "PULSE",
-  "description": "A music player for Windows with vibe colors and synced lyrics. Mobile version coming soon.",
+  "description": "A music player for Windows. Mobile version coming soon.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#070806",
-  "theme_color": "#070806",
+  "background_color": "#0a0b22",
+  "theme_color": "#0a0b22",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
