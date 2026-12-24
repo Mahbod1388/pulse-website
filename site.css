@@ -410,3 +410,7 @@ html { overflow-x: hidden; max-width: 100%; }
 .acc-list b { color: var(--paper); font-weight: 600; }
 .acc-btns { grid-column: 1 / -1; margin-top: 8px; }
 @media (max-width: 760px) { .acc-grid { grid-template-columns: 1fr; } .bar-acct { padding: 12px 12px; } }
+
+/* app icon as the brand mark */
+.brand-mark { width: 34px; height: 34px; background: url("logo.png") center / cover no-repeat; }
+.brand-mark i { display: none; }
