@@ -1,5 +1,6 @@
-// Draws the signature bars on a public profile. The page itself is built on the server.
+// Fills the public profile from the data the server put on the page.
 (function () {
-  var c = document.getElementById('sig');
-  if (c && window.PulseWave) PulseWave.signature(c, c.getAttribute('data-s') || '');
+  var r = document.getElementById('root'), raw = r && r.getAttribute('data-p');
+  if (!raw) return;
+  try { PulseProfile.render(r, JSON.parse(raw)); } catch (e) {}
 })();

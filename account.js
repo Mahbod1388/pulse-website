@@ -4,6 +4,8 @@
   var KEY = 'pulse_tok', register = false, user = null;
   var tok = function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   var setTok = function (t) { try { t ? localStorage.setItem(KEY, t) : localStorage.removeItem(KEY); } catch (e) {} };
+  var offline = 'No connection. Check the internet and try again.';
+  var disc = PulseWave.Disc($('platter'), $('arm'));
 
   function api(method, path, body, auth) {
     var h = { 'accept': 'application/json' };
@@ -12,57 +14,65 @@
     return fetch(path, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); });
   }
-  var offline = 'No connection. Check the internet and try again.';
+  function headline(t, sub) { $('h-title').textContent = t; $('h-sub').textContent = sub; }
   function show(id) {
     ['v-auth', 'v-me'].forEach(function (v) { var el = $(v); el.hidden = v !== id; if (v === id) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; } });
+    $('shell').classList.toggle('signed', id === 'v-me');
   }
   function say(el, text, ok) { el.textContent = text || ''; el.classList.toggle('ok', !!ok); }
-  function shake() { var c = document.querySelector('.view:not([hidden])'); if (!c) return; c.classList.remove('card-shake'); void c.offsetWidth; c.classList.add('card-shake'); }
-  function busy(btn, on) { btn.disabled = on; }
+  function shake() { var c = document.querySelector('.view:not([hidden])'); if (!c) return; c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); }
 
-  function headline(t, sub) {
-    var h = $('h-title'); h.textContent = '';
-    t.split(' ').forEach(function (w, i) { var sp = document.createElement('span'); sp.className = 'w'; sp.style.setProperty('--i', i); sp.textContent = w; h.append(sp, ' '); });
-    $('h-sub').textContent = sub;
-  }
+  function moveInd() { var b = register ? $('tab-up') : $('tab-in'), i = $('seg-ind'); i.style.width = b.offsetWidth + 'px'; i.style.transform = 'translateX(' + b.offsetLeft + 'px)'; }
   function mode(reg) {
     register = reg;
-    headline(reg ? 'Make it yours.' : 'Pick up where you left off.', reg ? 'A username and a password is all it takes. No email, no phone number.' : 'Your profile page and your name, on every device you use PULSE on.');
+    $('tab-in').setAttribute('aria-selected', String(!reg)); $('tab-up').setAttribute('aria-selected', String(reg));
+    headline(reg ? 'Make it yours.' : 'Pick up where you left off.', reg ? 'A username and a password is all it takes. No email, no phone number.' : 'Your profile and your listening, on every device you use PULSE on.');
     $('b-go-t').textContent = reg ? 'Create account' : 'Sign in';
-    $('t-sw').textContent = reg ? 'Already have an account?' : 'New to PULSE?';
-    $('b-sw').textContent = reg ? 'Sign in' : 'Create an account';
-    $('hint').hidden = !reg;
     $('i-pass').autocomplete = reg ? 'new-password' : 'current-password';
-    say($('msg'), '');
+    $('hint').hidden = !reg; say($('msg'), ''); moveInd();
   }
-  $('b-sw').addEventListener('click', function () { mode(!register); });
+  $('tab-in').addEventListener('click', function () { mode(false); });
+  $('tab-up').addEventListener('click', function () { mode(true); });
+  window.addEventListener('resize', moveInd);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInd);
+
   $('b-eye').addEventListener('click', function () {
     var p = $('i-pass'), s = p.type === 'password';
     p.type = s ? 'text' : 'password'; this.textContent = s ? 'Hide' : 'Show'; this.setAttribute('aria-label', s ? 'Hide password' : 'Show password');
   });
-  $('i-user').addEventListener('input', function () { this.value = this.value.toLowerCase().replace(/[^a-z0-9_]/g, ''); });
-  $('p-handle').addEventListener('input', function () { this.value = this.value.toLowerCase().replace(/[^a-z0-9_]/g, ''); });
+  var lower = function () { this.value = this.value.toLowerCase().replace(/[^a-z0-9_]/g, ''); };
+  $('i-user').addEventListener('input', lower); $('p-handle').addEventListener('input', lower);
+  ['i-user', 'i-pass'].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('input', function () { disc.kick(); });
+    el.addEventListener('focus', function () { disc.play(true); });
+    el.addEventListener('blur', function () { disc.play(false); });
+  });
 
   $('f-auth').addEventListener('submit', function (e) {
     e.preventDefault();
     var u = $('i-user').value.trim(), p = $('i-pass').value, m = $('msg'), b = $('b-go');
     if (u.length < 3) { say(m, 'Username needs at least 3 characters.'); return shake(); }
     if (p.length < 8) { say(m, 'Password needs at least 8 characters.'); return shake(); }
-    busy(b, true); say(m, '');
+    b.disabled = true; say(m, '');
     api('POST', '/api/auth/password', { action: register ? 'register' : 'login', username: u, password: p })
       .then(function (r) {
-        if (r.ok && r.j.token) { setTok(r.j.token); $('i-pass').value = ''; wave.burst(); headline("You're in.", 'This is your PULSE pass. Edit your profile below.'); show('v-me'); fill(r.j.user); }
+        if (r.ok && r.j.token) { setTok(r.j.token); $('i-pass').value = ''; disc.burst(); enter(r.j.user, true); }
         else { say(m, r.j.error || 'Something went wrong. Try again.'); shake(); }
-      }).catch(function () { say(m, offline); shake(); }).then(function () { busy(b, false); });
+      }).catch(function () { say(m, offline); shake(); }).then(function () { b.disabled = false; });
   });
 
+  function enter(u, fresh) {
+    headline(fresh ? "You're in." : 'Welcome back.', 'This is how your profile looks. Edit it below.');
+    show('v-me'); fill(u);
+    api('GET', '/api/me/stats', null, true).then(function (r) { preview(r.ok ? r.j.stats : null); }).catch(function () { preview(null); });
+  }
+  function preview(stats) {
+    if (!user) return;
+    PulseProfile.render($('me-card'), { name: user.name || user.username, handle: user.handle || user.username || 'you', bio: user.bio, stats: stats });
+  }
   function fill(u) {
     user = u;
-    var name = u.name || u.username || 'You';
-    $('m-name').textContent = name;
-    $('pass-vis').textContent = u.public ? 'Public' : 'Private';
-    if (window.PulseWave) PulseWave.signature($('sig'), u.username || u.handle || name);
-    $('m-user').textContent = u.username ? '@' + u.username : 'Signed in';
     $('p-name').value = u.name || ''; $('p-handle').value = u.handle || ''; $('p-bio').value = u.bio || '';
     $('p-pub').checked = !!u.public; pubText();
     var l = $('m-link');
@@ -76,7 +86,7 @@
     var m = $('m-msg');
     api('POST', '/api/me', { name: $('p-name').value, handle: $('p-handle').value, bio: $('p-bio').value, public: $('p-pub').checked }, true)
       .then(function (r) {
-        if (r.ok) { fill(r.j.user); wave.burst(); say(m, 'Saved.', true); }
+        if (r.ok) { fill(r.j.user); disc.burst(); say(m, 'Saved.', true); api('GET', '/api/me/stats', null, true).then(function (x) { preview(x.ok ? x.j.stats : null); }); }
         else { say(m, r.j.error || 'Could not save.'); shake(); if (r.status === 401) out(); }
       }).catch(function () { say(m, offline); });
   });
@@ -90,8 +100,6 @@
     api('DELETE', '/api/me', null, true).then(function (r) { if (r.ok) out(); else say($('m-msg'), r.j.error || 'Could not delete.'); }).catch(function () { say($('m-msg'), offline); });
   });
 
-  if (tok()) api('GET', '/api/me', null, true).then(function (r) { if (r.ok) { headline('Welcome back.', 'This is your PULSE pass. Edit your profile below.'); show('v-me'); fill(r.j.user); } else if (r.status === 401) setTok(null); }).catch(function () {});
-  var wave = PulseWave.Wave($('wave'));
-  ['i-user', 'i-pass'].forEach(function (id) { var el = $(id); el.addEventListener('input', function () { wave.kick(.4); }); el.addEventListener('focus', function () { wave.focus(true); }); el.addEventListener('blur', function () { wave.focus(false); }); });
   mode(false);
+  if (tok()) api('GET', '/api/me', null, true).then(function (r) { if (r.ok) enter(r.j.user, false); else if (r.status === 401) setTok(null); }).catch(function () {});
 })();

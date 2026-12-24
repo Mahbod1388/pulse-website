@@ -1,62 +1,65 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070806"><meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0614"><meta name="color-scheme" content="dark">
 <title>PULSE account</title>
-<meta name="description" content="Sign in to your PULSE account to manage your profile and share your page.">
+<meta name="description" content="Sign in to your PULSE account to manage your profile and share your listening.">
 <link rel="canonical" href="https://pulse-website-d0n.pages.dev/account.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=7.0.2"><link rel="stylesheet" href="account.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=7.0.2"><link rel="stylesheet" href="account.css?v=4">
 <script src="boot.js"></script>
 </head><body class="acct">
-<div class="shell">
-  <section class="side">
-    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>PULSE<sup>®</sup></a>
-    <div class="hero-copy">
-      <h1 id="h-title" aria-live="polite">Pick up where you left off.</h1>
-      <p id="h-sub">Your profile page and your name, on every device you use PULSE on.</p>
+<div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="shell" id="shell">
+  <a class="home" href="./" aria-label="Back to PULSE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>PULSE</a>
+
+  <section class="stage" aria-hidden="false">
+    <div class="deck" id="deck">
+      <div class="platter" id="platter"><div class="grooves"></div><div class="label"><span><i></i><i></i><i></i><i></i><i></i></span></div></div>
+      <div class="sheen"></div>
+      <div class="arm" id="arm"><b></b></div>
     </div>
-    <canvas id="wave" aria-hidden="true"></canvas>
+    <div class="copy">
+      <h1 id="h-title">Pick up where you left off.</h1>
+      <p id="h-sub">Your profile and your listening, on every device you use PULSE on.</p>
+    </div>
   </section>
 
   <section class="panel" aria-live="polite">
     <div id="v-auth" class="view">
+      <div class="seg" role="tablist" aria-label="Sign in or create account">
+        <i class="seg-ind" id="seg-ind"></i>
+        <button type="button" role="tab" id="tab-in" aria-selected="true">Sign in</button>
+        <button type="button" role="tab" id="tab-up" aria-selected="false">Create account</button>
+      </div>
       <form id="f-auth" novalidate>
-        <label class="fld"><span>Username</span>
-          <input id="i-user" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" inputmode="text"></label>
-        <label class="fld"><span>Password</span>
-          <input id="i-pass" type="password" autocomplete="current-password" maxlength="100">
+        <label class="fld"><input id="i-user" placeholder=" " autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20"><span>Username</span></label>
+        <label class="fld"><input id="i-pass" type="password" placeholder=" " autocomplete="current-password" maxlength="100"><span>Password</span>
           <button type="button" class="eye" id="b-eye" aria-label="Show password">Show</button></label>
-        <p class="hint" id="hint">8 characters or more.</p>
+        <p class="hint" id="hint">Use 8 characters or more.</p>
         <p class="msg" id="msg" role="alert"></p>
-        <button class="cta" id="b-go" type="submit"><span id="b-go-t">Sign in</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></button>
+        <button class="cta" id="b-go" type="submit"><span id="b-go-t">Sign in</span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></em></button>
       </form>
-      <p class="switch"><span id="t-sw">New to PULSE?</span> <button type="button" class="link" id="b-sw">Create an account</button></p>
-      <p class="fine">There is no password reset yet, so keep your password safe. We store only a one-way hash of it, never the password.</p>
+      <p class="fine">No email needed. There is no password reset yet, so keep your password safe. We store only a one-way hash of it.</p>
     </div>
 
     <div id="v-me" class="view" hidden>
-      <article class="pass" aria-label="Your PULSE pass">
-        <div class="pass-top"><span>PULSE member</span><span id="pass-vis">Private</span></div>
-        <h2 id="m-name">Your account</h2>
-        <p class="pass-user" id="m-user"></p>
-        <canvas id="sig" aria-hidden="true"></canvas>
-      </article>
+      <div id="me-card"></div>
       <form id="f-me" novalidate>
-        <label class="fld"><span>Name</span><input id="p-name" maxlength="40" autocomplete="off"></label>
-        <label class="fld"><span>Handle</span><input id="p-handle" maxlength="20" autocapitalize="none" spellcheck="false" autocomplete="off"></label>
-        <label class="fld"><span>Bio</span><input id="p-bio" maxlength="140" autocomplete="off"></label>
+        <label class="fld"><input id="p-name" placeholder=" " maxlength="40" autocomplete="off"><span>Name</span></label>
+        <label class="fld"><input id="p-handle" placeholder=" " maxlength="20" autocapitalize="none" spellcheck="false" autocomplete="off"><span>Handle</span></label>
+        <label class="fld"><input id="p-bio" placeholder=" " maxlength="140" autocomplete="off"><span>Bio</span></label>
         <label class="tog"><input type="checkbox" id="p-pub"><i aria-hidden="true"></i><span><b>Public profile</b><small id="p-pub-t">Private. Only you can see it.</small></span></label>
         <p class="msg" id="m-msg" role="alert"></p>
-        <button class="cta" type="submit"><span>Save changes</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button>
+        <button class="cta" type="submit"><span>Save changes</span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></button>
       </form>
       <p class="links"><a id="m-link" href="#" hidden>Open my public page</a></p>
+      <p class="fine">Your listening stats show on your public page only if you turn on <b>Share my listening</b> in the app (Account). You can switch it off any time.</p>
       <div class="row2"><button class="ghost" id="b-out" type="button">Sign out</button><button class="ghost danger" id="b-del" type="button">Delete account</button></div>
     </div>
   </section>
 </div>
-<script src="wave.js?v=3"></script>
-<script src="account.js?v=3"></script>
+<script src="wave.js?v=4"></script><script src="profile-ui.js?v=4"></script><script src="account.js?v=4"></script>
 </body></html>
