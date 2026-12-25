@@ -65,7 +65,7 @@
     $('p-name').value = u.name || ''; $('p-handle').value = u.handle || ''; $('p-bio').value = u.bio || '';
     $('p-pub').checked = !!u.public; pubText();
     var l = $('m-link');
-    if (u.public && u.handle) { l.hidden = false; l.href = '/u/' + u.handle; } else l.hidden = true;
+    if (u.public && u.handle) { l.hidden = false; l.href = location.origin + '/u/' + u.handle; $('m-url').textContent = l.href; } else { l.hidden = true; $('m-url').textContent = u.public ? 'Choose a handle and save to get your link.' : 'Turn on Public profile and save to get your link.'; }
   }
   function pubText() { $('p-pub-t').textContent = $('p-pub').checked ? 'Anyone with your link can see your name, handle and bio.' : 'Private. Only you can see it.'; }
   $('p-pub').addEventListener('change', pubText);

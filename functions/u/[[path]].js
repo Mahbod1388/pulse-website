@@ -10,7 +10,7 @@ function page({ found, name, handle, bio, stats }) {
 <title>${found ? esc(name) + ' on PULSE' : 'Profile not found'}</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=8">
+<link rel="stylesheet" href="/style.css?v=9">
 </head><body>
 <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
 <a class="skip" href="#main">Skip to content</a>
@@ -19,7 +19,7 @@ function page({ found, name, handle, bio, stats }) {
   <div id="root" data-p="${data}">${found ? '' : '<div class="empty glass"><b>Profile not found</b><span>This page does not exist, or its owner keeps it private.</span></div>'}</div>
   <p class="acts center"><a class="btn main" href="/#get">Get PULSE</a></p>
 </main>
-<script src="/profile-ui.js?v=8"></script><script src="/profile.js?v=8"></script>
+<script src="/profile-ui.js?v=9"></script><script src="/profile.js?v=9"></script>
 </body></html>`;
 }
 

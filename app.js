@@ -33,6 +33,9 @@
     $$('.songs button').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
     song = b.dataset.v; root.dataset.vibe = song; line = 0; light(0); run();
   }));
+  const blob = $('.blob'), place = () => { const b = $('.songs button[aria-pressed=true]'); ['x', 'y', 'w', 'h'].forEach((k, i) => blob.style.setProperty('--b' + k, [b.offsetLeft, b.offsetTop, b.offsetWidth, b.offsetHeight][i] + 'px')); };
+  $$('.songs button').forEach((b) => b.addEventListener('click', () => { place(); blob.classList.remove('go'); void blob.offsetWidth; blob.classList.add('go'); }));
+  addEventListener('resize', place); place(); document.fonts.ready.then(place);
   const cv = $('#bars'), g = cv.getContext('2d');
   let seen = false, t = 0;
   const draw = () => {
