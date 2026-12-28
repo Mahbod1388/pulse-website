@@ -1,0 +1,9 @@
+{
+ "version": "2.1.10.607",
+ "code": 75,
+ "apk": "https://pulse-website-d0n.pages.dev/app/PULSE-2.1.10.607.apk",
+ "sha256": "a97fe91aa80624a3b3a96423078b0cfe71e54dc46c3466b0ec93443180303605",
+ "notes": [
+  "PULSE now updates itself from the website: it tells you when a new version is ready."
+ ]
+}

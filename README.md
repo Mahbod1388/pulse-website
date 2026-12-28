@@ -1,6 +1,6 @@
 # PULSE website
 
-Static site for PULSE (Windows; mobile shown as coming soon), hosted on Cloudflare Pages. No build step.
+Static site for PULSE (Windows; Android APK and update feed in app/), hosted on Cloudflare Pages. No build step.
 
 - `index.html`, `fa/index.html`, `style.css`, `app.js`: the home page (English and Persian). Colors are CSS variables set per song with `data-vibe` on `<html>`.
 - `_headers`: strict CSP (`script-src 'self'`, `style-src 'self'` + Google Fonts). So: **no inline `<style>`, `style=""`, inline scripts or `onclick=`**. Dynamic styling goes through `el.style.setProperty(...)` in `app.js`.
