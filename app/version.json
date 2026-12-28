@@ -1,9 +1,9 @@
 {
- "version": "2.1.10.607",
- "code": 75,
- "apk": "https://pulse-website-d0n.pages.dev/app/PULSE-2.1.10.607.apk",
- "sha256": "a97fe91aa80624a3b3a96423078b0cfe71e54dc46c3466b0ec93443180303605",
+ "version": "2.1.10.608",
+ "code": 76,
+ "apk": "https://pulse-website-d0n.pages.dev/app/PULSE-2.1.10.608.apk",
+ "sha256": "58af7d1d96f4b2854f2a622c62283a8febe40375f92633db417d8c71653f7844",
  "notes": [
-  "PULSE now updates itself from the website: it tells you when a new version is ready."
+  "A test update, to check that updating from the website works."
  ]
 }
