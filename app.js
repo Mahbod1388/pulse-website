@@ -77,4 +77,13 @@
   const setLights = (off) => { document.body.classList.toggle('lights-off', off); lights.setAttribute('aria-pressed', String(off)); lights.textContent = off ? lights.dataset.off : lights.dataset.on; };
   lights.addEventListener('click', () => setLights(lights.getAttribute('aria-pressed') !== 'true'));
   addEventListener('keydown', (e) => { if (e.key === 'Escape') setLights(false); });
+
+  // newest Android version, from the same file the app checks for updates
+  const latest = $('#latest');
+  if (latest) fetch('/app/version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
+    $('#l-ver').textContent = v.version;
+    (v.notes || []).forEach((n) => { const li = document.createElement('li'); li.textContent = n; $('#l-notes').append(li); });
+    $('#l-get').href = new URL(v.apk).pathname;
+    latest.hidden = false;
+  }).catch(() => {});
 })();
