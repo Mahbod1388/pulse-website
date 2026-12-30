@@ -86,4 +86,8 @@
     $('#l-get').href = new URL(v.apk).pathname;
     latest.hidden = false;
   }).catch(() => {});
+
+  // screenshot gallery
+  const strip = $('#strip');
+  if (strip) [['#g-prev', -1], ['#g-next', 1]].forEach(([id, d]) => $(id).addEventListener('click', () => strip.scrollBy({ left: d * 278, behavior: calm ? 'auto' : 'smooth' })));
 })();
