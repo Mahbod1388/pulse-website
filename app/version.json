@@ -1,9 +1,11 @@
 {
- "version": "2.1.10.608",
- "code": 76,
- "apk": "https://pulse-website-d0n.pages.dev/app/PULSE-2.1.10.608.apk",
- "sha256": "58af7d1d96f4b2854f2a622c62283a8febe40375f92633db417d8c71653f7844",
+ "version": "2.1.10.610",
+ "code": 78,
+ "apk": "https://pulse-website-d0n.pages.dev/app/PULSE-2.1.10.610.apk",
+ "sha256": "5a78e1041a367478d0a7a28736622bcdcaa09ccf9098f076fde103479232a774",
  "notes": [
-  "A test update, to check that updating from the website works."
+  "Get started redone: three steps, each with its own moving picture.",
+  "New glass update message inside the app.",
+  "A notification tells you when a new version is ready."
  ]
 }
