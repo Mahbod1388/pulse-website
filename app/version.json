@@ -1,9 +1,7 @@
 {
  "version": "2.1.10.611",
- "code": 79,
- "apk": "https://pulse-website-d0n.pages.dev/app/PULSE-2.1.10.611.apk",
- "sha256": "b87014f2d1fcce07f09dcd63eebc5332fe3ea0fa0801a81c8c85c7d218452e2e",
- "notes": [
-  "A big reminder, in the app and in your notifications, until you update."
- ]
+ "code": 80,
+ "apk": "https://pulse-website-d0n.pages.dev/app/PULSE-2.1.10.611-80.apk",
+ "sha256": "b1dfd3a037b1d8b5205b3d5155f166fe0a89a9ba3fd49fe27fe13e7fbc624bb0",
+ "notes": []
 }
